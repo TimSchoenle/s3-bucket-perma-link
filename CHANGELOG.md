@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.2.11](https://github.com/TimSchoenle/s3-bucket-perma-link/compare/v2.2.10...v2.2.11) (2026-12-02)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#671](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/671)) ([299bd50](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/299bd500030a132b2a172ee7a507aa166eda3984))
+* **deps:** update rust crate anyhow to v1.0.105 ([#668](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/668)) ([c5badd3](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/c5badd38bbf5c76e4501e00f9a5d22d8e59f091e))
+* **deps:** update rust crate terrace-config to v0.18.3 ([#666](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/666)) ([6386235](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/63862356b4342574704efc102ec6e25f6b9bb3e3))
+* **deps:** update rust crate terrace-config to v0.19.0 ([#670](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/670)) ([aae50b4](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/aae50b49c2eecf2663c25bd88bcade57e36a1908))
+* **deps:** update rust to v1.100.1 ([#669](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/669)) ([806442b](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/806442b29e9973ed213ecd238413b6ead2565554))
+
 ## [2.2.10](https://github.com/TimSchoenle/s3-bucket-perma-link/compare/v2.2.9...v2.2.10) (2026-11-22)
 
 
