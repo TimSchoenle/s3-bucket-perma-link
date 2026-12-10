@@ -59,14 +59,14 @@ jobs:
 
       - name: Collect the README payload
         id: variables
-        uses: TimSchoenle/actions/actions/common/readme-variables@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-common-readme-variables-v2.1.9
+        uses: TimSchoenle/actions/actions/common/readme-variables@007ae8a761c2009c3489bad6ea20baf7df2c3906 # tag=actions-common-readme-variables-v2.1.12
         with:
           branch: ${{ github.event.repository.default_branch }}
           extra: ${{ steps.config.outputs.json }}
 
       # Writes nothing; fails with the first differing line when README.md is stale.
       - name: Verify README.md is current
-        uses: TimSchoenle/actions/actions/common/render-template@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-common-render-template-v3.0.9
+        uses: TimSchoenle/actions/actions/common/render-template@007ae8a761c2009c3489bad6ea20baf7df2c3906 # tag=actions-common-render-template-v3.0.12
         with:
           template: .github/templates/README.md.hbs
           output: README.md
@@ -81,6 +81,6 @@ jobs:
       # cheap half: it reports a renamed key in the pull request that renamed it, without
       # waiting for a build.
       - name: Verify the configuration contract is current
-        uses: TimSchoenle/actions/actions/rust/config-contract@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-rust-config-contract-v2.0.9
+        uses: TimSchoenle/actions/actions/rust/config-contract@007ae8a761c2009c3489bad6ea20baf7df2c3906 # tag=actions-rust-config-contract-v2.0.12
         with:
           image: ''
