@@ -20,7 +20,7 @@ RUN set -eu; \
 # download it replaces asked the GitHub API for `releases/latest` without authentication: a
 # rate-limited answer failed the build, and two builds of one commit could ship different CLIs.
 # The index is multi-platform, so BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
+COPY --from=getsentry/sentry-cli:4.7.0@sha256:1194f852f965acb34ced4a916d43a7ca95d91f75f47f1d5ab78aa8b03c5f471f \
     /bin/sentry-cli /usr/local/bin/sentry-cli
 # The upload runs only when a token is supplied, which CI never does. Without this, a CLI that
 # cannot start on the build architecture would surface only in the release job.
