@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.2.12](https://github.com/TimSchoenle/s3-bucket-perma-link/compare/v2.2.11...v2.2.12) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#679](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/679)) ([157cec6](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/157cec62ec40d48fd023fdf049ca272bd7be1d34))
+* **deps:** update alpine docker tag to v3.25 ([#683](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/683)) ([ed87775](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/ed87775060b003846fff88e6454e9663ba426c05))
+* **deps:** update getsentry/sentry-cli docker tag to v3.8.3 ([#685](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/685)) ([f4dc8ea](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/f4dc8ea90008cf6c108dfd722aca543b8dd05293))
+* **deps:** update getsentry/sentry-cli docker tag to v3.8.4 ([#691](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/691)) ([b5996e0](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/b5996e0ad9522bcdf3c983d5898a6a7ea09b779d))
+* **deps:** update rust crate actix-web to v4.22.0 ([#694](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/694)) ([2c510e3](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/2c510e30b06cd2d4cf2078b0db37a05f501798ed))
+* **deps:** update rust crate actix-web to v4.23.0 ([#699](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/699)) ([c196343](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/c196343b4d14f45435706381e13974cb775f1c16))
+* **deps:** update rust crate actix-web to v4.23.1 ([#702](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/702)) ([0949b7b](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/0949b7bbb51bdb383ee7382a2fbf616ac796fb38))
+* **deps:** update rust crate getset to v0.1.8 ([#703](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/703)) ([0b0d59e](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/0b0d59e6e7c0148b14f92d0c5fed8948d9ec2fd6))
+* **deps:** update rust crate serde to v1.0.230 ([#695](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/695)) ([6f97ebe](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/6f97ebea344191f22b33071198605da451427c59))
+* **deps:** update rust crate serde_json to v1.0.157 [security] ([#681](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/681)) ([584ef4b](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/584ef4b453f506e510becfd7de955eb1c4d7b42a))
+* **deps:** update rust crate tokio to v1.54.2 ([#698](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/698)) ([aaefba4](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/aaefba4b232edf9442c5f1af5a191ce204d0bb2f))
+* **deps:** update tokio-tracing monorepo ([2c8d046](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/2c8d04683ebd7e8e624102e459a3a1df917646fc))
+* **deps:** update tokio-tracing monorepo ([#705](https://github.com/TimSchoenle/s3-bucket-perma-link/issues/705)) ([2c8d046](https://github.com/TimSchoenle/s3-bucket-perma-link/commit/2c8d04683ebd7e8e624102e459a3a1df917646fc))
+
 ## [2.2.11](https://github.com/TimSchoenle/s3-bucket-perma-link/compare/v2.2.10...v2.2.11) (2026-12-02)
 
 
