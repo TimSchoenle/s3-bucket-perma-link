@@ -174,7 +174,7 @@ jobs:
       # The floating tags do not exist yet — they are created from these digests in
       # `docker-release` — so a failure here costs a retry rather than a release.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           # This job publishes an image, and a restored cache is writable by any branch:
           # caching here would let a poisoned entry reach a runtime artefact. The only
