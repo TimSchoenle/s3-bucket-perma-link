@@ -16,15 +16,6 @@ RUN set -eu; \
         *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     echo "${machine}-unknown-linux-musl" > /etc/target-triple
-# Copied from Sentry's image, pinned by digest, which Renovate bumps like the base images. The
-# download it replaces asked the GitHub API for `releases/latest` without authentication: a
-# rate-limited answer failed the build, and two builds of one commit could ship different CLIs.
-# The index is multi-platform, so BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
-    /bin/sentry-cli /usr/local/bin/sentry-cli
-# The upload runs only when a token is supplied, which CI never does. Without this, a CLI that
-# cannot start on the build architecture would surface only in the release job.
-RUN sentry-cli --version
 WORKDIR /app
 
 # The compiler `rust-toolchain.toml` pins, installed before any stage forks. Without it the
@@ -56,22 +47,40 @@ RUN set -eu; \
     rm -rf target
 
 # Upload debug symbols to Sentry before stripping
+#
+# Runs in Sentry's own image, pinned by digest, which Renovate bumps like the base images. The CLI
+# is not copied out of it: since v4 the binary is linked against glibc and cannot start on Alpine.
+# The index is multi-platform, so BuildKit picks the image for the architecture being built.
+FROM getsentry/sentry-cli:4.9.0@sha256:515b091acc4582709f6aefe649223b7fa9236e38a0999640adf543d9d22b53f0 AS symbols
+# The upload runs only when a token is supplied, which CI never does. Without this, a CLI that
+# cannot start on the build architecture would surface only in the release job.
+RUN sentry --version
+
+ARG BINARY_PATH
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
-ARG VERSION
 
+COPY --from=builder ${BINARY_PATH} ${BINARY_PATH}
+# `--include-sources` reads the sources at the paths the debug info names, so the service's tree and
+# the dependencies' are mounted where `builder` compiled them. v4 takes the token from the
+# environment and the target as `<org>/<project>`; it has no flags for them.
 RUN --mount=type=secret,id=sentry_token \
+    --mount=type=bind,from=builder,source=/app,target=/app \
+    --mount=type=bind,from=builder,source=/usr/local/cargo,target=/usr/local/cargo \
     if [ -f /run/secrets/sentry_token ]; then \
-        sentry-cli debug-files upload \
-            --auth-token $(cat /run/secrets/sentry_token) \
-            --org ${SENTRY_ORG} \
-            --project ${SENTRY_PROJECT} \
+        SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_token)" \
+        sentry debug-file upload \
             --include-sources \
-            ${BINARY_PATH}; \
+            "${SENTRY_ORG}/${SENTRY_PROJECT}" \
+            "${BINARY_PATH}"; \
     fi
 
-# Strip and compress after uploading symbols
-RUN strip --strip-all ${BINARY_PATH} && \
+FROM builder AS packer
+ARG BINARY_PATH
+# Strip and compress after uploading symbols. Nothing is read from the mount: it makes this stage
+# depend on `symbols`, which BuildKit would otherwise skip, and the upload with it.
+RUN --mount=type=bind,from=symbols,source=/out,target=/mnt/symbols \
+    strip --strip-all ${BINARY_PATH} && \
     upx --best --lzma ${BINARY_PATH}
 
 # The configuration contract: every key this binary reads, everything it reads outside the
@@ -177,7 +186,7 @@ COPY --from=env /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=env /usr/share/zoneinfo /usr/share/zoneinfo
 
 WORKDIR /app
-COPY --from=builder --chown=root:root ${BINARY_PATH} ./app
+COPY --from=packer --chown=root:root ${BINARY_PATH} ./app
 
 USER 1000:1000
 
