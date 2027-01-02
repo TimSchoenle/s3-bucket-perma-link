@@ -20,6 +20,12 @@ permissions: { }
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
+    # Skipped on the release App's release-please pull requests: they change no analysed source, and
+    # the push to the default branch is analysed anyway. The ruleset requires no CodeQL check.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
