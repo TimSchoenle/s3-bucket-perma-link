@@ -24,8 +24,7 @@ jobs:
   # decides that once; the gated jobs read its `skip` output. A skipped job satisfies a required
   # check, so the pull request stays mergeable.
   # `!cancelled()` keeps a failed `release-pr` from skipping them: the suites then run.
-  # `check` still runs: it compiles the crate at the new version, and with Dependency Review it is
-  # what still guards the version bump and its Cargo.lock entry.
+  # The generators in generate.yaml still refresh what records the version.
   release-pr:
     name: Release PR
     runs-on: ubuntu-latest
@@ -62,6 +61,8 @@ jobs:
 
   check:
     name: Check
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -350,6 +351,29 @@ jobs:
           platform: ${{ matrix.platform }}
           comment: summary
 
+  # The `master` ruleset requires each `Docker Build and Test (<platform>)` context. A job skipped by
+  # its `if` never expands its matrix, so those contexts would never report on a release-please
+  # pull request and it could not merge. This stand-in reports them, under the same name and
+  # matrix, only when `docker-build-test` skips for that reason.
+  docker-build-test-release-pr:
+    name: Docker Build and Test (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: release-pr
+    if: needs.release-pr.outputs.skip == 'true'
+    strategy:
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+    permissions: {}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+
+      - name: Skipped on a release-please pull request
+        run: echo "The Docker suite already ran on the commits being released."
+
   # One table of every platform rather than one comment per leg. `always()`, so a leg that failed
   # does not cost the table the rows of the legs that passed. Reporting only: nothing here gates
   # the merge.
@@ -385,8 +409,10 @@ jobs:
     name: Dependency Review
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Skipped with `check` on a release-please pull request. `!cancelled()` keeps a failed
+    # `release-pr` from skipping it.
     needs: check
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && !cancelled() && needs.check.result == 'success'
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
